@@ -165,6 +165,16 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 3px sol
 .verdict dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; margin-block: 28px 36px; }
 .verdict dt { font: 400 clamp(40px, 5vw, 60px)/1 var(--serif); color: var(--purple); }
 .verdict dd { margin-top: 6px; max-width: 30ch; }
+.sample { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); align-items: center; gap: clamp(36px, 6vw, 80px); margin-top: clamp(48px, 7vw, 80px); padding: clamp(32px, 5vw, 64px); border-radius: var(--r); background: var(--lilac); }
+.sample__cover { display: block; max-width: 340px; justify-self: center; perspective: 1400px; }
+.sample__cover img { display: block; width: 100%; height: auto; border-radius: 3px; transform: rotateY(14deg) rotateZ(-1.5deg); transform-origin: left center; box-shadow: -2px 2px 0 #ffffff, 18px 28px 48px rgba(47, 24, 71, .28), 4px 6px 12px rgba(47, 24, 71, .18); transition: transform .35s ease; }
+.sample__cover:hover img { transform: rotateY(4deg) rotateZ(0deg); }
+.sample__copy h3 { font-size: clamp(32px, 3.6vw, 46px); margin-bottom: 18px; }
+.sample__copy p + p { margin-top: 14px; }
+.sample__copy .fine { margin-top: 20px; }
+.sample__end { font: italic 400 clamp(24px, 2.4vw, 30px)/1.2 var(--serif); color: var(--purple); margin-block: 22px 26px !important; }
+.get__book { margin-top: 36px; }
+.visually-hidden, .btn .visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* About */
 .about { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
@@ -308,6 +318,9 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 3px sol
   .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
+  .sample { grid-template-columns: minmax(0, 1fr); }
+  .sample__cover { max-width: 210px; }
+  .sample .btn, .get__book .btn { width: 100%; }
   .wrap, .narrow { width: calc(100% - 40px); }
   html { scroll-padding-top: 76px; }
   .head__in { min-height: 66px; }
@@ -346,6 +359,7 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 3px sol
   .calc__out .btn, .verdict .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .sample__cover img { transition: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
