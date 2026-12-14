@@ -86,7 +86,7 @@ def shell(path, title, description, body, index=True):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="head"><div class="wrap head__in">
-  <a class="head__logo" href="{'#top' if home else '/'}"><img src="{A}/wordmark.png" alt="Octavia’s Revenge home" width="560" height="168"></a>
+  <a class="head__logo" href="{'#top' if home else '/'}"><img class="head__emblem" src="{A}/emblem.png" alt="" width="73" height="186"><img class="head__word" src="{A}/wordmark.png" alt="Octavia’s Revenge home" width="560" height="168"></a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   <nav class="nav" id="site-nav" aria-label="Main"><a href="{to('audit')}">The Audit</a><a href="{to('how')}">How it works</a><a href="{to('about')}">About</a><a href="{to('faqs')}">FAQs</a><a class="btn btn--small" href="{book}">Book £750</a></nav>
 </div></header>
@@ -156,8 +156,9 @@ def pages():
 </div>""", False
 
 def build():
-    if DIST.exists():
-        rmtree(DIST)
+    if DIST.exists():  # empty it rather than delete it, so an open terminal or server inside it can't block the build
+        for item in DIST.iterdir():
+            rmtree(item) if item.is_dir() else item.unlink()
     copytree(ROOT / "src/assets", DIST / "assets")
     listed = []
     for path, title, description, body, index in pages():
