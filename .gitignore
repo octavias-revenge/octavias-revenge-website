@@ -1,0 +1,10 @@
+dist/
+node_modules/
+.vercel/
+.env*
+*.log
+
+# Internal notes: keep on Zach's laptop, not in the public repository
+LAUNCH.md
+handover/
+what-we-need.html

@@ -1,0 +1,151 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "python3 build.py",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/*.mjs": {
+      "includeFiles": "content/availability.json"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/learn-with-me",
+      "destination": "/#audit",
+      "permanent": true
+    },
+    {
+      "source": "/learn-with-me/",
+      "destination": "/#audit",
+      "permanent": true
+    },
+    {
+      "source": "/ostrich-hour",
+      "destination": "/#audit",
+      "permanent": true
+    },
+    {
+      "source": "/ostrich-hour/",
+      "destination": "/#audit",
+      "permanent": true
+    },
+    {
+      "source": "/alexis",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/alexis/",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/faqs",
+      "destination": "/#faqs",
+      "permanent": true
+    },
+    {
+      "source": "/faqs/",
+      "destination": "/#faqs",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/#book",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/#book",
+      "permanent": true
+    },
+    {
+      "source": "/briefings",
+      "destination": "/insights/",
+      "permanent": true
+    },
+    {
+      "source": "/briefings/",
+      "destination": "/insights/",
+      "permanent": true
+    },
+    {
+      "source": "/examples",
+      "destination": "/#audit",
+      "permanent": true
+    },
+    {
+      "source": "/examples/",
+      "destination": "/#audit",
+      "permanent": true
+    },
+    {
+      "source": "/learner-information-and-policies",
+      "destination": "/terms-and-conditions/",
+      "permanent": true
+    },
+    {
+      "source": "/learner-information-and-policies/",
+      "destination": "/terms-and-conditions/",
+      "permanent": true
+    },
+    {
+      "source": "/insights/november-2026-medical-aesthetics-briefing",
+      "destination": "/insights/",
+      "permanent": true
+    },
+    {
+      "source": "/insights/november-2026-medical-aesthetics-briefing/",
+      "destination": "/insights/",
+      "permanent": true
+    },
+    {
+      "source": "/insights/october-2026-medical-aesthetics-briefing",
+      "destination": "/insights/",
+      "permanent": true
+    },
+    {
+      "source": "/insights/october-2026-medical-aesthetics-briefing/",
+      "destination": "/insights/",
+      "permanent": true
+    },
+    {
+      "source": "/insights/september-2026-medical-aesthetics-briefing",
+      "destination": "/insights/",
+      "permanent": true
+    },
+    {
+      "source": "/insights/september-2026-medical-aesthetics-briefing/",
+      "destination": "/insights/",
+      "permanent": true
+    },
+    {
+      "source": "/insights/when-did-everyone-in-aesthetics-start-looking-the-same",
+      "destination": "/insights/",
+      "permanent": true
+    },
+    {
+      "source": "/insights/when-did-everyone-in-aesthetics-start-looking-the-same/",
+      "destination": "/insights/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    }
+  ]
+}

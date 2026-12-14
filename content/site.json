@@ -1,0 +1,110 @@
+{
+  "_help": "preview: true keeps search engines out and shows review notes on the legal pages; set false at launch. live_slots: true once Stripe is connected (STRIPE_SECRET_KEY set in Vercel); then Book buttons open a real checkout. While false, they go to the email-to-reserve page at /book/.",
+  "live_slots": false,
+  "preview": true,
+  "domain": "https://www.octaviasrevenge.co.uk",
+  "email": "wink@octaviasrevenge.co.uk",
+  "policies": [
+    {
+      "slug": "privacy-policy",
+      "title": "Privacy Policy",
+      "updated": "8 December 2026",
+      "note": "Alexis’s review draft of 8 December, which says it takes effect once she approves it. Publish once she approves it."
+    },
+    {
+      "slug": "cookie-policy",
+      "title": "Cookie Policy",
+      "updated": "8 December 2026",
+      "note": "Alexis’s review draft of 8 December, which says it takes effect once she approves it. Checked against the built site: it sets no cookies and stores nothing in the browser, and the calculator sends nothing anywhere. Stripe sets its own cookies on its checkout page."
+    },
+    {
+      "slug": "terms-and-conditions",
+      "title": "Website Terms & Conditions",
+      "updated": "8 December 2026",
+      "note": "Alexis’s review draft of 8 December, which says it takes effect once she approves it. Section 2 refers to separate Ostrich Audit Booking & Service Terms, which haven’t been supplied yet. They’re needed before the site takes payments."
+    }
+  ],
+  "channels": [
+    "Websites",
+    "SEO & AI search",
+    "Social media",
+    "Paid advertising",
+    "Print & direct mail",
+    "Radio & outdoor",
+    "Events & networking",
+    "Referrals & partnerships",
+    "Email & CRM",
+    "AI & automation",
+    "Agencies & suppliers",
+    "Your own time"
+  ],
+  "faqs": [
+    {
+      "group": "About the audit",
+      "items": [
+        [
+          "Is The Ostrich Audit right for my business?",
+          "If you’re already investing time or money in marketing but aren’t sure what’s working, what isn’t, or what to spend on next, you’re in the right place. It’s built for established businesses in any sector. Still unsure? <a href=\"mailto:wink@octaviasrevenge.co.uk\">Drop me an email</a> before booking."
+        ],
+        [
+          "Will you look at my website and social media?",
+          "Yes, alongside everything else that’s relevant. Marketing doesn’t begin and end on a screen. It’s a holistic commercial review rather than a specialist technical audit."
+        ],
+        [
+          "Can you guarantee I’ll save money?",
+          "No, and be wary of anyone who does! You might already be investing wisely. My job isn’t to manufacture problems. That might mean spending less, spending differently or doubling down on what’s already bringing in business."
+        ],
+        [
+          "Will you try to sell me more marketing services?",
+          "No ulterior motives. Just feathers. The audit is standalone. You’re free to implement the recommendations yourself or choose your own suppliers. I’ll disclose any relevant commercial relationships."
+        ],
+        [
+          "What if I don’t have much marketing data?",
+          "Don’t panic. You don’t need fancy dashboards or neat spreadsheets. Gaps in your data can be revealing. We’ll work with what you have and identify where simple tracking could help. If you’re unsure you have enough information, <a href=\"mailto:wink@octaviasrevenge.co.uk\">contact me</a> before booking."
+        ],
+        [
+          "Can you help me keep track of my marketing afterwards?",
+          "Yes. If you want ongoing independent oversight to make sense of supplier reports and monitor performance, we can discuss that once your audit is complete."
+        ]
+      ]
+    },
+    {
+      "group": "Booking & the process",
+      "items": [
+        [
+          "How much does it cost?",
+          "The 2027 launch price is £750, a one-off fee covering your assessment, written findings, prioritised action plan and consultation. No compulsory subscriptions."
+        ],
+        [
+          "How do I book, and how soon can we start?",
+          "Choose an available audit slot and pay securely via Stripe. I conduct every audit personally, so monthly slots are limited."
+        ],
+        [
+          "What will I need to do?",
+          "I’ll send a structured questionnaire and checklist to help you gather spend figures, supplier reports and activity statistics. You won’t ordinarily need to share account passwords."
+        ],
+        [
+          "How long does the audit take?",
+          "Once I have your agreed information, I aim to deliver your written report within 15 working days, followed by a consultation at a mutually convenient time."
+        ]
+      ]
+    },
+    {
+      "group": "Privacy, payments & changes",
+      "items": [
+        [
+          "Will I receive a receipt?",
+          "Yes. You’ll receive a payment confirmation and receipt for your business records."
+        ],
+        [
+          "Will my business information be kept confidential?",
+          "Your information will be treated confidentially and handled in accordance with my <a href=\"/privacy-policy/\">Privacy Policy</a>. You won’t ordinarily need to send identifiable customer records."
+        ],
+        [
+          "What if I need to reschedule or cancel?",
+          "Life and business happen. You can transfer your booking once for free before substantive work begins, subject to availability. Cancel before substantive work begins for a full refund; after that, any refund reflects work completed. See the <a href=\"/terms-and-conditions/\">booking terms</a> for full details."
+        ]
+      ]
+    }
+  ]
+}

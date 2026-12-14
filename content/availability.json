@@ -1,0 +1,8 @@
+{
+  "_help": "How many audits Alexis takes each month, in total. The website subtracts paid Stripe bookings and 30-minute checkout holds to show what is left. default_slots applies to any month not listed. These numbers are shown to customers, so they must be real. If a booking was taken outside Stripe, lower that month by one.",
+  "default_slots": 4,
+  "months": {
+    "2026-12": {"slots": 1},
+    "2027-01": {"slots": 3}
+  }
+}
