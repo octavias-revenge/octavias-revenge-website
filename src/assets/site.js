@@ -271,8 +271,44 @@
     } catch (e) { show('unknown'); }
   }
 
+  /* Gentle entrances: things fade up as they scroll into view. Skipped for reduced motion. */
+  function initReveal() {
+    if (calm.matches || !('IntersectionObserver' in window)) return;
+    const groups = [
+      '.hero__copy > *', '.hero__photo',
+      '.section h2', '.arches li', '.savings li', '.pillars li', '.steps li', '.deliver li',
+      '.verdict dl > div', '.sample', '.feathers > *', '.slots',
+    ];
+    const items = [];
+    groups.forEach((sel) => $$(sel).forEach((el) => {
+      if (el.closest('[hidden]') || el.classList.contains('rv')) return;
+      const i = [...el.parentElement.children].indexOf(el);
+      el.style.setProperty('--d', `${Math.min(i, 6) * 0.08}s`);
+      el.classList.add('rv');
+      items.push(el);
+    }));
+    const show = (el) => {
+      if (!el.classList.contains('rv') || el.classList.contains('rv--in')) return;
+      el.classList.add('rv--in');
+      io.unobserve(el);
+      setTimeout(() => { el.classList.remove('rv', 'rv--in'); el.style.removeProperty('--d'); }, 1600);
+    };
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) show(e.target);
+    }), { rootMargin: '0px 0px -8% 0px' });
+    items.forEach((el) => io.observe(el));
+    // Safety net: anything already scrolled past (fast scrolling, jump links) is shown too.
+    let queued = false;
+    const sweep = () => {
+      queued = false;
+      items.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) show(el); });
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(sweep); } }, { passive: true });
+    setTimeout(sweep, 2500);
+  }
+
   function init() {
-    initSlots(); initCalc(); initCreds(); initCarousel(); initBooked();
+    initSlots(); initCalc(); initCreds(); initCarousel(); initBooked(); initReveal();
     updateBar();
   }
   window.initSite = init;

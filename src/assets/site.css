@@ -40,8 +40,9 @@ button, input { font: inherit; color: inherit; }
 .fine { font-size: 14px; line-height: 1.55; color: var(--muted); max-width: 75ch; }
 .pull { font: 400 clamp(26px, 3vw, 38px)/1.2 var(--serif); color: var(--purple); text-wrap: balance; }
 
-.btn { border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 24px; border-radius: var(--r); background: var(--purple); color: var(--white); font-weight: 700; line-height: 1.25; text-decoration: none; text-align: center; transition: background-color .15s; }
-.btn:hover { background: var(--plum); }
+.btn { border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 24px; border-radius: var(--r); background: var(--purple); color: var(--white); font-weight: 700; line-height: 1.25; text-decoration: none; text-align: center; transition: background-color .15s, transform .2s ease, box-shadow .2s ease; }
+.btn:hover { background: var(--plum); transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgba(47, 24, 71, .6); }
+.btn:active { transform: translateY(0); box-shadow: none; }
 .btn span { margin-left: 14px; padding-left: 14px; border-left: 1px solid currentColor; }
 .btn--coral { background: var(--coral); color: var(--plum); }
 .btn--coral:hover { background: #f8bdb5; }
@@ -299,6 +300,16 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 3px sol
 .holding h1 { max-width: 14em; }
 .holding p { margin-top: 18px; max-width: 60ch; }
 .holding .btn { margin-top: 26px; }
+
+/* Motion: fade-up on scroll (added by site.js only when motion is allowed) and small hover lifts */
+.js .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0s); }
+.js .rv.rv--in { opacity: 1; transform: none; }
+.js .hero__photo.rv { transform: translateY(40px) scale(.98); transition-duration: 1s, 1.1s; }
+.js .hero__photo.rv.rv--in { transform: none; }
+.arches li, .deliver li, .clients figure { transition: transform .3s ease, box-shadow .3s ease; }
+.arches li:hover, .deliver li:hover, .clients figure:hover { transform: translateY(-6px); box-shadow: 0 18px 36px -24px rgba(47, 24, 71, .45); }
+.verdict dt { transition: color .2s ease, transform .25s ease; transform-origin: left bottom; }
+.verdict dl > div:hover dt { color: var(--coral); transform: scale(1.06); }
 
 @media (max-width: 900px) {
   .js .menu-toggle { display: block; }
