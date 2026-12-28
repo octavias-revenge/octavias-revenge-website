@@ -131,7 +131,7 @@ def home():
     insight = f"""<section class="section section--lilac" id="insights" aria-labelledby="insights-title"><div class="wrap">
 <div class="insights__head"><h2 id="insights-title">Insights</h2><a class="btn" href="/insights/">Read all {len(ARTICLES)} articles</a></div><ul class="posts posts--home">{latest}</ul></div></section>"""
     # Dummy review while Balancio's real one is on its way. Labelled so nobody can mistake it for a real testimonial.
-    waiting = """      <li><figure class="is-placeholder"><blockquote><p>[Placeholder. Balancio’s review goes here, in their own words, about two or three lines long like the others.]</p></blockquote><figcaption><span class="face" aria-hidden="true">B</span><span><b>Balancio</b>Review to follow</span></figcaption></figure></li>
+    waiting = """      <li><figure class="is-placeholder"><blockquote><p>[Placeholder. Balancio’s review goes here, in their own words, about two or three lines long like the others.]</p></blockquote><figcaption><img class="face face--logo" src="/assets/trust/balancio.webp" alt="" width="84" height="84" loading="lazy"><span><b>Balancio</b>Review to follow</span></figcaption></figure></li>
 """ if SITE["placeholder_review"] else ""
     html = (ROOT / "content/home.html").read_text(encoding="utf-8")
     html = re.sub(r"^<!--.*?-->", "", html, flags=re.S)
