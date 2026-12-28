@@ -1,7 +1,7 @@
 {
   "_help": "preview: true keeps search engines out and shows review notes on the legal pages; set false at launch. live_slots: true once Stripe is connected (STRIPE_SECRET_KEY set in Vercel); then Book buttons open a real checkout. While false, they go to the email-to-reserve page at /book/. placeholder_review: true shows a dummy Balancio testimonial; set it false (and add the real one to content/home.html) before publishing.",
   "live_slots": false,
-  "preview": true,
+  "preview": false,
   "placeholder_review": true,
   "domain": "https://www.octaviasrevenge.co.uk",
   "email": "wink@octaviasrevenge.co.uk",
