@@ -1,27 +1,28 @@
 {
-  "_help": "preview: true keeps search engines out and shows review notes on the legal pages; set false at launch. live_slots: true once Stripe is connected (STRIPE_SECRET_KEY set in Vercel); then Book buttons open a real checkout. While false, they go to the email-to-reserve page at /book/.",
+  "_help": "preview: true keeps search engines out and shows review notes on the legal pages; set false at launch. live_slots: true once Stripe is connected (STRIPE_SECRET_KEY set in Vercel); then Book buttons open a real checkout. While false, they go to the email-to-reserve page at /book/. placeholder_review: true shows a dummy Balancio testimonial; set it false (and add the real one to content/home.html) before publishing.",
   "live_slots": false,
   "preview": true,
+  "placeholder_review": true,
   "domain": "https://www.octaviasrevenge.co.uk",
   "email": "wink@octaviasrevenge.co.uk",
   "policies": [
     {
       "slug": "privacy-policy",
       "title": "Privacy Policy",
-      "updated": "8 December 2026",
-      "note": "Alexis’s review draft of 8 December, which says it takes effect once she approves it. Publish once she approves it."
+      "updated": "28 December 2026",
+      "note": "Alexis’s 8 December draft, updated on 28 December to match the site as built: names Vercel as the website host and says plainly that HubSpot, Clarity and YouTube aren’t used. Alexis to approve."
     },
     {
       "slug": "cookie-policy",
       "title": "Cookie Policy",
-      "updated": "8 December 2026",
-      "note": "Alexis’s review draft of 8 December, which says it takes effect once she approves it. Checked against the built site: it sets no cookies and stores nothing in the browser, and the calculator sends nothing anywhere. Stripe sets its own cookies on its checkout page."
+      "updated": "28 December 2026",
+      "note": "Alexis’s 8 December draft, updated on 28 December after checking the built site: it sets no cookies and stores nothing in the browser. Alexis to approve."
     },
     {
       "slug": "terms-and-conditions",
       "title": "Website Terms & Conditions",
-      "updated": "8 December 2026",
-      "note": "Alexis’s review draft of 8 December, which says it takes effect once she approves it. Section 2 refers to separate Ostrich Audit Booking & Service Terms, which haven’t been supplied yet. They’re needed before the site takes payments."
+      "updated": "28 December 2026",
+      "note": "Alexis’s 8 December draft. Section 2 refers to separate Ostrich Audit Booking & Service Terms, which haven’t been supplied yet. They’re needed before the site takes payments. Alexis to approve."
     }
   ],
   "channels": [
@@ -44,27 +45,27 @@
       "items": [
         [
           "Is The Ostrich Audit right for my business?",
-          "If you’re already investing time or money in marketing but aren’t sure what’s working, what isn’t, or what to spend on next, you’re in the right place. It’s built for established businesses in any sector. Still unsure? <a href=\"mailto:wink@octaviasrevenge.co.uk\">Drop me an email</a> before booking."
+          "If you’re an established business investing time or money in marketing, in any sector, and you aren’t sure what’s working, yes. Still unsure? <a href=\"mailto:wink@octaviasrevenge.co.uk\">Drop me an email</a> before booking."
         ],
         [
           "Will you look at my website and social media?",
-          "Yes, alongside everything else that’s relevant. Marketing doesn’t begin and end on a screen. It’s a holistic commercial review rather than a specialist technical audit."
+          "Yes, alongside everything else that’s relevant. It’s a holistic commercial review rather than a specialist technical audit."
         ],
         [
           "Can you guarantee I’ll save money?",
-          "No, and be wary of anyone who does! You might already be investing wisely. My job isn’t to manufacture problems. That might mean spending less, spending differently or doubling down on what’s already bringing in business."
+          "No, and be wary of anyone who does! You might already be investing wisely. The answer could be spending less, spending differently or doubling down on what works."
         ],
         [
           "Will you try to sell me more marketing services?",
-          "No ulterior motives. Just feathers. The audit is standalone. You’re free to implement the recommendations yourself or choose your own suppliers. I’ll disclose any relevant commercial relationships."
+          "No. The audit is standalone. Implement the recommendations yourself or choose your own suppliers. I’ll disclose any relevant commercial relationships."
         ],
         [
           "What if I don’t have much marketing data?",
-          "Don’t panic. You don’t need fancy dashboards or neat spreadsheets. Gaps in your data can be revealing. We’ll work with what you have and identify where simple tracking could help. If you’re unsure you have enough information, <a href=\"mailto:wink@octaviasrevenge.co.uk\">contact me</a> before booking."
+          "Don’t panic. Gaps can be revealing. We’ll work with what you have and identify where simple tracking could help. If you’re unsure, <a href=\"mailto:wink@octaviasrevenge.co.uk\">contact me</a> before booking."
         ],
         [
           "Can you help me keep track of my marketing afterwards?",
-          "Yes. If you want ongoing independent oversight to make sense of supplier reports and monitor performance, we can discuss that once your audit is complete."
+          "Yes. If you want ongoing independent oversight, we can discuss it once your audit is complete."
         ]
       ]
     },
@@ -73,7 +74,7 @@
       "items": [
         [
           "How much does it cost?",
-          "The 2027 launch price is £750, a one-off fee covering your assessment, written findings, prioritised action plan and consultation. No compulsory subscriptions."
+          "The 2027 launch price is £750, a one-off fee covering your assessment, written findings, prioritised action plan and consultation. No subscriptions."
         ],
         [
           "How do I book, and how soon can we start?",
@@ -81,7 +82,7 @@
         ],
         [
           "What will I need to do?",
-          "I’ll send a structured questionnaire and checklist to help you gather spend figures, supplier reports and activity statistics. You won’t ordinarily need to share account passwords."
+          "Fill in a structured questionnaire and gather your spend figures, supplier reports and activity statistics. You won’t ordinarily need to share account passwords."
         ],
         [
           "How long does the audit take?",

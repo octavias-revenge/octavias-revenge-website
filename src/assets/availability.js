@@ -1,5 +1,6 @@
 // Which months to show, and how many audit slots are left. Kept apart from the page so it can be tested.
 (function (root) {
+  const SHOW_THIS_MONTH = 2; // the current month never advertises more than this, even when more are free
   const NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
   function monthKeys(now, count) {
@@ -13,7 +14,7 @@
   }
 
   function slotText(n, noun) {
-    return n > 0 ? `${n} ${noun || 'slot'}${n === 1 ? '' : 's'} remaining` : 'Fully booked';
+    return n > 0 ? `${n} ${noun || 'slot'}${n === 1 ? '' : 's'} available` : 'Fully booked';
   }
 
   // data: { default_slots: number|null, months: { "2027-01": { slots, url } } }
@@ -22,7 +23,7 @@
       const own = data.months[key];
       const slots = own ? own.slots : demo ? data.default_slots : null;
       if (slots === null || slots === undefined) return null;
-      return { key, name: NAMES[Number(key.slice(5)) - 1], year: key.slice(0, 4), slots: Math.max(0, slots), url: (own && own.url) || '', position: i };
+      return { key, name: NAMES[Number(key.slice(5)) - 1], year: key.slice(0, 4), slots: Math.max(0, i === 0 ? Math.min(slots, SHOW_THIS_MONTH) : slots), url: (own && own.url) || '', position: i };
     }).filter(Boolean);
     const cards = offered.filter((m) => m.position < 2);
     const open = offered.filter((m) => m.slots > 0);
