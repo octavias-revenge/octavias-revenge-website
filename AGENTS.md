@@ -6,7 +6,7 @@ You are helping **Alexis Drake**, who owns Octavia’s Revenge, change her websi
 
 | To change | Edit this file |
 |---|---|
-| Audit slots per month | `content/availability.json` |
+| Audit slots per month (the current month shows 2 at most) | `content/availability.json` |
 | Words on the main page (hero, sections, testimonials, booking panel) | `content/home.html` |
 | FAQs | `content/site.json`, the `faqs` list |
 | Articles (Insights) | `content/articles/<slug>.html` and the list in `content/articles.json` |
@@ -18,7 +18,7 @@ You are helping **Alexis Drake**, who owns Octavia’s Revenge, change her websi
 
 ## Common requests
 
-**“Change December to 2 slots”**: in `content/availability.json`, set `"2026-12": {"slots": 2}`. The number is the month’s total. The website subtracts Stripe bookings by itself, so if one December audit is already paid and she wants one more, the total becomes 2. Months not listed use `default_slots`. Never change slots for a month in the past.
+**“Change December to 2 slots”**: in `content/availability.json`, set `"2026-12": {"slots": 2}`. The number is the month’s total. The current month never shows more than 2 available, even if more are free, and past months disappear by themselves. The website subtracts Stripe bookings by itself, so if one December audit is already paid and she wants one more, the total becomes 2. Months not listed use `default_slots`. Never change slots for a month in the past.
 
 **“Add a testimonial”**: copy one `<li>` inside `<ul class="clients__track">` in `content/home.html`. Use her exact wording, with curly quotes “like this”. Save the photo as a square `.webp` about 300 × 300 pixels in `src/assets/trust/`. If there is no photo, use `<span class="face" aria-hidden="true">AB</span>` with the person’s initials. Testimonials must be real and approved by the person quoted. Never write or improve one.
 

@@ -111,16 +111,19 @@
     });
     const tick = $('[data-ticker]', root);
     if (calm.matches || !('IntersectionObserver' in window)) return;
+    let turn = 0;
     const io = new IntersectionObserver((entries) => {
-      if (!entries[0].isIntersecting) return;
-      io.disconnect();
+      // Counts up every time it comes back on screen, and resets once it has left.
+      const run = ++turn;
+      if (!entries[entries.length - 1].isIntersecting) { tick.textContent = '0'; return; }
       const start = performance.now();
       (function step(now) {
-        const p = Math.min(1, Math.max(0, now - start) / 900);
-        tick.textContent = Math.round(25 * p);
+        if (run !== turn) return;
+        const p = Math.min(1, Math.max(0, now - start) / 1100);
+        tick.textContent = Math.round(25 * (1 - (1 - p) ** 2));
         if (p < 1) requestAnimationFrame(step);
       })(start);
-    }, { threshold: 0.6 });
+    });
     io.observe(tick);
   }
 
@@ -222,7 +225,13 @@
     fallback = [...box.childNodes].map((n) => n.cloneNode(true));
     shown = '';
     live = tag.hasAttribute('data-live');
-    if (!live) { drawSlots(JSON.parse(tag.textContent), true); return; }
+    if (!live) {
+      const draw = () => { const t = document.getElementById('slots-data'); if (t && !document.hidden) drawSlots(JSON.parse(t.textContent), true); };
+      draw();
+      // A tab left open over the end of a month drops the old month too.
+      if (!polling) { polling = true; document.addEventListener('visibilitychange', draw); setInterval(draw, 60000); }
+      return;
+    }
     bookingNotice();
     refreshSlots();
     if (polling) return;
@@ -277,7 +286,7 @@
     const groups = [
       '.hero__copy > *', '.hero__photo',
       '.section h2', '.arches li', '.savings li', '.pillars li', '.steps li', '.deliver li',
-      '.verdict dl > div', '.sample', '.feathers > *', '.slots',
+      '.sample', '.shout', '.pull', '.feathers > *', '.posts--home li', '.faqs__group', '.slots',
     ];
     const items = [];
     groups.forEach((sel) => $$(sel).forEach((el) => {
@@ -307,7 +316,130 @@
     setTimeout(sweep, 2500);
   }
 
+  /* Header: slimmer once the page has scrolled */
+  const slim = () => { const h = $('.head'); if (h) h.toggleAttribute('data-slim', scrollY > 40); };
+  addEventListener('scroll', slim, { passive: true });
+
+  /* Logo intro. The movement is in site.css; this starts it once the artwork has loaded, throws the sand, then leaves the finished logo. */
+  let introDone = false;
+  async function initLogo() {
+    const logo = $('.logo[data-intro]');
+    if (!logo) return;
+    const finish = () => { logo.removeAttribute('data-intro'); logo.removeAttribute('data-play'); $$('.logo__stage, .logo__grains', logo).forEach((n) => n.remove()); };
+    if (introDone || calm.matches) return finish();
+    introDone = true;
+    try {
+      await Promise.race([
+        Promise.all($$('img', logo).map((i) => i.decode())),
+        new Promise((ok, no) => setTimeout(no, 4000)),
+      ]);
+    } catch (e) { return finish(); }
+    logo.setAttribute('data-play', '');
+    throwSand($('.logo__grains', logo));
+    setTimeout(finish, 4400);
+  }
+
+  function throwSand(canvas) {
+    const g = canvas.getContext('2d'), W = 640, H = 560, floor = H - 128;
+    const shades = ['#e3c08f', '#cfa36d', '#f0d6ae', '#b98a55', '#F2A49A'];
+    const grains = [];
+    const burst = (n, power, spread) => { for (let i = 0; i < n; i++) {
+      const a = -Math.PI / 2 + (Math.random() - 0.5) * spread, v = power * (0.35 + Math.random() * 0.75);
+      grains.push({ x: W / 2 + (Math.random() - 0.5) * 90, y: floor, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 1.2 + Math.random() * 3.6, c: shades[i % shades.length], life: 1 });
+    } };
+    const start = performance.now();
+    let last = start, popped = 0;
+    (function frame(now) {
+      const t = now - start, dt = Math.min(40, now - last) / 16.7;
+      last = now;
+      if (t > 250 && t < 850 && Math.random() < 0.5) burst(2, 5, 1.6); // the ground stirs
+      if (t > 880 && popped === 0) { popped = 1; burst(150, 19, 2.3); } // up she comes
+      if (t > 1000 && popped === 1) { popped = 2; burst(60, 12, 2.9); }
+      g.clearRect(0, 0, W, H);
+      for (const p of grains) {
+        p.vy += 0.62 * dt; p.vx *= 0.985; p.x += p.vx * dt; p.y += p.vy * dt;
+        if (p.y > floor + 26) p.life -= 0.08 * dt;
+        if (p.life <= 0) continue;
+        g.globalAlpha = p.life; g.fillStyle = p.c;
+        g.beginPath(); g.arc(p.x, p.y, p.r, 0, 7); g.fill();
+      }
+      if (t < 3600 && canvas.isConnected) requestAnimationFrame(frame); else g.clearRect(0, 0, W, H);
+    })(start);
+  }
+
+  /* Dunes: the edge between sections rolls as you scroll, and swells when you scroll fast */
+  let dunes = [], swell = 0, lastY = 0, duneBusy = false;
+  function dunePath(p, power, shift, base) {
+    let d = 'M0 121V';
+    for (let i = 0; i <= 24; i++) {
+      const x = i / 24;
+      const y = base - power * (0.62 * Math.sin(x * 5.2 + shift + p * 4.2) + 0.38 * Math.sin(x * 9.1 - shift * 1.7 - p * 3));
+      d += (i ? 'L' : '') + (i ? (x * 1200).toFixed(0) + ' ' : '') + y.toFixed(1);
+    }
+    return d + 'V121z';
+  }
+  function rollDunes() {
+    duneBusy = false;
+    swell += (Math.min(1, Math.abs(scrollY - lastY) / 90) - swell) * 0.18;
+    lastY = scrollY;
+    dunes.forEach((d) => {
+      const y = d.el.getBoundingClientRect().bottom;
+      if (y < -20 || y > innerHeight + 140) return;
+      const p = 1 - y / innerHeight, rise = 20 + 16 * Math.sin(Math.PI * Math.min(1, Math.max(0, p))) + 16 * swell;
+      d.back.setAttribute('d', dunePath(p * 1.5, rise, d.n * 1.3 + 1.2, 58));
+      d.front.setAttribute('d', dunePath(p, rise * 0.85, d.n * 1.3, 72));
+    });
+    if (swell > 0.02) queueDunes();
+  }
+  const queueDunes = () => { if (!duneBusy && dunes.length) { duneBusy = true; requestAnimationFrame(rollDunes); } };
+  addEventListener('scroll', queueDunes, { passive: true });
+  addEventListener('resize', queueDunes);
+  function initDunes() {
+    dunes = calm.matches ? [] : $$('[data-dune]').map((el, n) => ({ el, n, back: $('.dune__back', el), front: $('.dune__front', el) }));
+    queueDunes();
+  }
+
+  /* Things that play each time they come on screen: the wing, and Octavia rising out of the sand */
+  function initEntrances() {
+    if (calm.matches || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((es) => es.forEach((x) => x.target.toggleAttribute('data-wait', !x.isIntersecting)), { rootMargin: '0px 0px -12% 0px' });
+    $$('[data-wing], .peek').forEach((n) => { n.setAttribute('data-wait', ''); io.observe(n); });
+  }
+
+  /* A purple feather drifts down when someone books, or ruffles the plume */
+  function dropFeather(x, y, delay = 0) {
+    if (calm.matches || $$('.feather-fall').length > 6) return;
+    const f = new Image();
+    f.src = PLUME(); f.alt = ''; f.className = 'feather-fall';
+    const size = 70 + Math.random() * 50, dir = Math.random() < 0.5 ? -1 : 1, sway = 60 + Math.random() * 60, speed = 95 + Math.random() * 35;
+    f.style.width = size + 'px';
+    f.style.opacity = 0;
+    document.body.append(f);
+    const start = performance.now() + delay;
+    (function drift(now) {
+      const t = Math.max(0, now - start) / 1000, w = t * 1.9;
+      const down = y + t * speed + Math.sin(w * 2) * 10;
+      const across = Math.min(innerWidth - size, Math.max(0, x - size / 2 + dir * Math.sin(w) * sway * Math.min(1, t)));
+      f.style.opacity = now < start ? 0 : Math.min(1, t * 5);
+      f.style.transform = `translate3d(${across}px, ${down}px, 0) rotate(${dir * (Math.cos(w) * 38 + 62)}deg) rotateY(${Math.sin(w * 0.8) * 42}deg)`;
+      if (down < innerHeight + 220) requestAnimationFrame(drift); else f.remove();
+    })(start);
+  }
+  const PLUME = () => { const p = $('[data-feather] img'); return window.PREVIEW_BUNDLE && p ? p.src : '/assets/feather-small.webp'; };
+  document.addEventListener('click', (e) => {
+    const plume = e.target.closest('[data-feather]');
+    if (plume) {
+      const r = plume.getBoundingClientRect();
+      plume.removeAttribute('data-shake'); void plume.offsetWidth; plume.setAttribute('data-shake', '');
+      [0, 260, 620].forEach((d, i) => dropFeather(r.left + 50 + i * 55, r.top + 10, d));
+      return;
+    }
+    if (e.target.closest('a[href$="#book"]')) dropFeather(e.clientX || innerWidth / 2, Math.max(-60, (e.clientY || 200) - 160));
+  });
+
   function init() {
+    initLogo(); slim(); initDunes(); initEntrances();
+    $$('[data-year]').forEach((n) => { n.textContent = new Date().getFullYear(); });
     initSlots(); initCalc(); initCreds(); initCarousel(); initBooked(); initReveal();
     updateBar();
   }

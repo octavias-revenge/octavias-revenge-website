@@ -13,7 +13,8 @@ Where things live:
 
 from argparse import ArgumentParser
 from base64 import b64encode
-from html import escape
+from datetime import date
+from html import escape, unescape
 from pathlib import Path
 from shutil import copytree, rmtree
 import json
@@ -59,6 +60,20 @@ def e(v):
     return escape(str(v), quote=True)
 
 
+def logo(home):
+    """The full logo. On the home page its layers play the intro (see "Logo intro" in site.css), then the finished logo takes over."""
+    layer = lambda n: f'<img src="{A}/logo/{n}.webp" alt="" width="678" height="620">'
+    stage = f"""<span class="logo__stage" aria-hidden="true"><span class="logo__oval logo__oval--l">{layer('oval-left')}</span><span class="logo__oval logo__oval--r">{layer('oval-right')}</span>
+<span class="logo__hole"><span class="logo__bird">{layer('bird')}<span class="logo__lid">{layer('lid')}</span><span class="logo__pupil">{layer('pupil')}</span></span></span>
+<span class="logo__band"></span><span class="logo__word">{layer('word')}</span>
+<svg class="logo__sand" viewBox="0 0 200 60" preserveAspectRatio="none"><path fill="#e3c08f" d="M0 60C22 40 40 22 66 16c14-3 20 4 34 4s22-9 38-4c24 8 40 26 62 44z"/><path fill="#cfa36d" opacity=".55" d="M0 60c30-16 52-22 84-20s70 0 116 20z"/></svg></span><canvas class="logo__grains" width="640" height="560" aria-hidden="true"></canvas>""" if home else ""
+    return f"""<a class="logo" href="{'#top' if home else '/'}"{' data-intro' if home else ''}><img class="logo__full" src="{A}/logo/full.webp" alt="Octavia’s Revenge home" width="678" height="620">{stage}</a>"""
+
+
+# The rolling dune along the top of each home page section. site.js moves it with the scroll.
+DUNE = '<div class="dune" data-dune aria-hidden="true"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path class="dune__back" d="M0 121V70C200 20 380 30 600 62s420 34 600-14v73z"/><path class="dune__front" d="M0 121V88C220 40 420 50 640 78s400 20 560-22v65z"/></svg></div>'
+
+
 def shell(path, title, description, body, index=True):
     home = path == "/"
     to = (lambda anchor: "#" + anchor) if home else (lambda anchor: "/#" + anchor)
@@ -86,13 +101,13 @@ def shell(path, title, description, body, index=True):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="head"><div class="wrap head__in">
-  <a class="head__logo" href="{'#top' if home else '/'}"><img class="head__emblem" src="{A}/emblem.png" alt="" width="73" height="186"><img class="head__word" src="{A}/wordmark.png" alt="Octavia’s Revenge home" width="560" height="168"></a>
+  {logo(home)}
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-  <nav class="nav" id="site-nav" aria-label="Main"><a href="{to('audit')}">The Audit</a><a href="{to('how')}">How it works</a><a href="{to('about')}">About</a><a href="{to('faqs')}">FAQs</a><a class="btn btn--small" href="{book}">Book £750</a></nav>
+  <nav class="nav" id="site-nav" aria-label="Main"><a href="{to('audit')}">The Audit</a><a href="{to('how')}">How it works</a><a href="{to('about')}">About</a><a href="{to('insights') if home else '/insights/'}">Insights</a><a href="{to('faqs')}">FAQs</a><a class="btn btn--small" href="{book}">Book £750</a></nav>
 </div></header>
 <main id="main" tabindex="-1">{body}</main>
-<footer class="foot"><div class="wrap foot__in">
-  <div><p>Octavia’s Revenge © 2026</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p><p>Registered in England and Wales · Company No. 16566655</p><p>Registered office: 167–169 Great Portland Street, 5th Floor, London, W1W 5PF</p></div>
+<footer class="foot">{DUNE if home else ""}<div class="wrap foot__in">
+  <div><p>Octavia’s Revenge © <span data-year>{date.today().year}</span></p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p><p>Registered in England and Wales · Company No. 16566655</p><p>Registered office: 167–169 Great Portland Street, 5th Floor, London, W1W 5PF</p></div>
   <nav class="foot__links" aria-label="Footer"><a href="/privacy-policy/">Privacy Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/terms-and-conditions/">Terms &amp; Conditions</a><a href="/insights/">Insights</a></nav>
 </div></footer>
 {buybar}
@@ -105,17 +120,45 @@ def shell(path, title, description, body, index=True):
 def home():
     channels = "<ul>" + "".join(
         f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[c]}</svg>{e(c)}</li>' for c in SITE["channels"]) + "</ul>"
-    faqs = "".join(
-        f'<div class="faqs__group"><h3>{e(g["group"])}</h3>'
-        + "".join(f"<details><summary>{e(q)}</summary><p>{a}</p></details>" for q, a in g["items"]) + "</div>"
-        for g in SITE["faqs"])
+    # Every answer is plain text on the page (no accordions), so search engines and AI tools read it all.
+    faqs = '<div class="faqs__groups">' + "".join(
+        f'<div class="faqs__group"><h3>{e(g["group"])}</h3><div class="faqs__list">'
+        + "".join(f"<div><h4>{e(q)}</h4><p>{a}</p></div>" for q, a in g["items"]) + "</div></div>"
+        for g in SITE["faqs"]) + "</div>"
+    latest = "".join(
+        f'<li><img src="{A}/{e(a["image"])}" alt="" width="{a["imageWidth"]}" height="{a["imageHeight"]}" loading="lazy">'
+        f'<p>{e(a["dateLabel"])}</p><h3><a href="/insights/{e(a["slug"])}/">{e(a["title"])}</a></h3></li>' for a in ARTICLES[:3])
+    insight = f"""<section class="section section--lilac" id="insights" aria-labelledby="insights-title"><div class="wrap">
+<div class="insights__head"><h2 id="insights-title">Insights</h2><a class="btn" href="/insights/">Read all {len(ARTICLES)} articles</a></div><ul class="posts posts--home">{latest}</ul></div></section>"""
+    # Dummy review while Balancio's real one is on its way. Labelled so nobody can mistake it for a real testimonial.
+    waiting = """      <li><figure class="is-placeholder"><blockquote><p>[Placeholder. Balancio’s review goes here, in their own words, about two or three lines long like the others.]</p></blockquote><figcaption><img class="face face--logo" src="/assets/trust/balancio.webp" alt="" width="84" height="84" loading="lazy"><span><b>Balancio</b>Review to follow</span></figcaption></figure></li>
+""" if SITE["placeholder_review"] else ""
     html = (ROOT / "content/home.html").read_text(encoding="utf-8")
     html = re.sub(r"^<!--.*?-->", "", html, flags=re.S)
-    for token, value in (("BOOK", "#book"), ("A", A), ("CHANNELS", channels), ("FAQS", faqs)):
+    for token, value in (("BOOK", "#book"), ("A", A), ("CHANNELS", channels), ("FAQS", faqs), ("INSIGHTS", insight), ("PLACEHOLDER", waiting)):
         html = html.replace("{{" + token + "}}", value)
+    html = re.sub(r'(<section class="(?:section|creds|final)[^>]*>)', lambda m: m.group(1) + DUNE, html)
     slots = {k: SLOTS[k] for k in ("default_slots", "months")}
     live = ' data-live' if SITE["live_slots"] else ""  # the one-file preview always shows the sample numbers
-    return html + f'<script type="application/json" id="slots-data"{live}>{json.dumps(slots)}</script>'
+    return html + facts() + f'<script type="application/json" id="slots-data"{live}>{json.dumps(slots)}</script>'
+
+
+def facts():
+    """Structured data: the business, the audit and the FAQs, in the form search engines and AI tools look for."""
+    plain = lambda t: unescape(re.sub(r"<[^>]+>", "", t))
+    url = SITE["domain"] + "/"
+    graph = [
+        {"@type": "ProfessionalService", "@id": url + "#business", "name": "Octavia’s Revenge", "legalName": "Octavia’s Revenge Ltd", "url": url,
+         "email": EMAIL, "telephone": "+447904945899", "image": SITE["domain"] + A + "/share.png", "priceRange": "£750",
+         "founder": {"@type": "Person", "name": "Alexis Drake", "jobTitle": "Chartered Marketer"},
+         "address": {"@type": "PostalAddress", "streetAddress": "167–169 Great Portland Street, 5th Floor", "addressLocality": "London", "postalCode": "W1W 5PF", "addressCountry": "GB"}},
+        {"@type": "Service", "name": "The Ostrich Audit", "serviceType": "Independent marketing ROI review", "provider": {"@id": url + "#business"},
+         "description": "An independent assessment of your marketing activity, expenditure and effectiveness.",
+         "offers": {"@type": "Offer", "price": "750", "priceCurrency": "GBP", "url": url + "#book"}},
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for g in SITE["faqs"] for q, a in g["items"]]},
+    ]
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 
 def insights():
